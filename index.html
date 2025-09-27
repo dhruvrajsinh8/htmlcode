@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigInt Calculator</title>
+    <style>
+        .calculator {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .calc-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .calc-button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .calc-result {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 18px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>BigInt Large Number Calculator</h1>
+    
+    <div class="calculator">
+        <h2>Arithmetic Operations with Very Large Numbers</h2>
+        <input type="text" id="num1" class="calc-input" placeholder="Enter first large number">
+        <input type="text" id="num2" class="calc-input" placeholder="Enter second large number">
+        
+        <div>
+            <button class="calc-button" onclick="calculate('add')">Add (+)</button>
+            <button class="calc-button" onclick="calculate('subtract')">Subtract (-)</button>
+            <button class="calc-button" onclick="calculate('multiply')">Multiply (×)</button>
+            <button class="calc-button" onclick="calculate('divide')">Divide (÷)</button>
+        </div>
+        
+        <div class="calc-result" id="calcResult">Results will appear here...</div>
+    </div>
+
+    <script>
+        function calculate(operation) {
+            const num1Input = document.getElementById("num1").value;
+            const num2Input = document.getElementById("num2").value;
+            const resultDiv = document.getElementById("calcResult");
+            
+            if (!num1Input || !num2Input) {
+                resultDiv.textContent = "Please enter both numbers";
+                return;
+            }
+            
+            try {
+                const num1 = BigInt(num1Input);
+                const num2 = BigInt(num2Input);
+                let result;
+                
+                switch(operation) {
+                    case 'add':
+                        result = num1 + num2;
+                        break;
+                    case 'subtract':
+                        result = num1 - num2;
+                        break;
+                    case 'multiply':
+                        result = num1 * num2;
+                        break;
+                    case 'divide':
+                        if (num2 === 0n) {
+                            resultDiv.textContent = "Cannot divide by zero";
+                            return;
+                        }
+                        result = num1 / num2;
+                        break;
+                }
+                
+                const formattedResult = numberWithCommas(result.toString());
+                resultDiv.innerHTML = `
+                    <strong>Operation:</strong> ${num1Input} ${getOperatorSymbol(operation)} ${num2Input}<br>
+                    <strong>Result:</strong> ${formattedResult}
+                `;
+            } catch (error) {
+                resultDiv.textContent = "Error: Invalid number format";
+            }
+        }
+        
+        function getOperatorSymbol(op) {
+            const symbols = {
+                'add': '+',
+                'subtract': '-',
+                'multiply': '×',
+                'divide': '÷'
+            };
+            return symbols[op];
+        }
+        
+        function numberWithCommas(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+    </script>
+</body>
+</html>
